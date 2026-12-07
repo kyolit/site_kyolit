@@ -128,7 +128,7 @@ if (revealBlocks.length && 'IntersectionObserver' in window) {
       <ol class="diag-steps">
         <li><span class="diag-step-num" aria-hidden="true">1</span><div><strong>Téléchargement dans Chrome</strong><p>Si Chrome indique que le fichier « n’est pas couramment téléchargé » ou « peut être dangereux », cliquez sur <em>Conserver</em> (ou sur les trois points ⋮ puis <em>Conserver</em>).</p></div></li>
         <li><span class="diag-step-num" aria-hidden="true">2</span><div><strong>Ouverture sous Windows</strong><p>Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur <em>Informations complémentaires</em>, puis sur <em>Exécuter quand même</em>.</p></div></li>
-        <li><span class="diag-step-num" aria-hidden="true">3</span><div><strong>Lancement du diagnostic</strong><p>Indiquez vos coordonnées, décrivez le problème et cochez la case d’accord. Cliquez ensuite sur <em>Lancer le diagnostic</em> (1 à 3 minutes), puis sur <em>Envoyer à KYÖL</em>.</p></div></li>
+        <li><span class="diag-step-num" aria-hidden="true">3</span><div><strong>Lancement du diagnostic</strong><p>Indiquez vos coordonnées, décrivez le problème et cochez la case d’accord. Cliquez ensuite sur <em>Lancer le diagnostic</em> : l’analyse dure 1 à 3 minutes et les résultats sont envoyés automatiquement.</p></div></li>
       </ol>
       <p class="diag-modal-note">Ces avertissements sont habituels pour un petit outil professionnel peu téléchargé. Utilisez KyolDiag uniquement si KYÖL Informatique vous l’a demandé. Un doute ? Appelez le <a href="tel:+687853408">85.34.08</a>, vous serez guidé pas à pas.</p>
       <div class="diag-modal-actions">
