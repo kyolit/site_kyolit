@@ -1314,3 +1314,7 @@ button,input,select,textarea{font-family:inherit}
 @media (max-width:560px){.hp-steps{grid-template-columns:1fr}.hp-badge{font-size:.8rem;padding:8px 14px}}
 .hp-more{margin:14px 0 0}.hp-more a{font-weight:700;color:#0b7fc1;text-decoration:none}.hp-more a:hover{text-decoration:underline}
 @media (min-width:821px){.hero-presentation h1{font-size:clamp(2rem,3.5vw,2.9rem)}}
+
+/* Mascottes des services : formats variés, hauteur maîtrisée */
+.service-panel-visual img{width:auto;max-width:100%;max-height:440px;margin:0 auto}
+@media (max-width:900px){.service-panel-visual img{max-height:340px}}
