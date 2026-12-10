@@ -1314,3 +1314,17 @@ button,input,select,textarea{font-family:inherit}
 @media (max-width:560px){.hp-steps{grid-template-columns:1fr}.hp-badge{font-size:.8rem;padding:8px 14px}}
 .hp-more{margin:14px 0 0}.hp-more a{font-weight:700;color:#0b7fc1;text-decoration:none}.hp-more a:hover{text-decoration:underline}
 @media (min-width:821px){.hero-presentation h1{font-size:clamp(2rem,3.5vw,2.9rem)}}
+
+/* ===== 5 applications : 3 + 2 centrées sur grand écran ===== */
+@media (min-width:1101px){
+  .suite-grid{grid-template-columns:repeat(6,1fr)}
+  .suite-grid .suite-card{grid-column:span 2}
+  .suite-grid .suite-card:nth-child(4){grid-column:2/4}
+  .suite-grid .suite-card:nth-child(5){grid-column:4/6}
+}
+@media (min-width:1025px){
+  .products-grid-sm{grid-template-columns:repeat(6,1fr)}
+  .products-grid-sm .product-card{grid-column:span 2}
+  .products-grid-sm .product-card:nth-child(4){grid-column:2/4}
+  .products-grid-sm .product-card:nth-child(5){grid-column:4/6}
+}
