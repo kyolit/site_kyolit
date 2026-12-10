@@ -926,6 +926,9 @@ body:not(.home-page) .page-mascot{display:none!important}
   .services-layout .service-panel-close{display:none!important}
 }
 .service-panel-visual img{max-width:320px}
+/* Mascottes des services : formats variés, hauteur maîtrisée */
+.service-panel-visual img{width:auto;max-width:100%;max-height:440px;margin:0 auto}
+@media (max-width:900px){.service-panel-visual img{max-height:340px}}
 
 /* Accueil */
 .hero-lead{max-width:760px;margin:14px auto 0;color:var(--muted);font-size:1.08rem}
