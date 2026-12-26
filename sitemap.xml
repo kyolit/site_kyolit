@@ -100,4 +100,14 @@
     <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://kyol.nc/telechargement</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kyol.nc/assistance</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
 </urlset>

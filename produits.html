@@ -9,19 +9,169 @@
 
 
 <link href="favicon.ico" rel="icon" sizes="any"/><link href="favicon.png" rel="icon" type="image/png"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><link href="css/style.css?v=4" rel="stylesheet"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://kyol.nc/"}, {"@type": "ListItem", "position": 2, "name": "Produits", "item": "https://kyol.nc/produits"}]}]}</script></head><body>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://kyol.nc/"}, {"@type": "ListItem", "position": 2, "name": "Produits", "item": "https://kyol.nc/produits"}]}]}</script><style>
+.page-hero h1{font-size:clamp(2rem,4vw,2.8rem)}
+.pitch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:1340px;margin:auto;padding:28px 24px 0}
+.pitch{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;background:#fff;border:1px solid var(--line);border-top:4px solid var(--p1);border-radius:16px;padding:14px 10px;font-size:.86rem;line-height:1.4;color:var(--muted);text-decoration:none}
+.pitch img{width:100%;height:36px;object-fit:contain}
+.exp-panel{display:none}.exp-panel.is-on{display:block}
+.product-nav a.is-on{background:#f4f8fb;box-shadow:inset 4px 0 0 var(--p1)}
+.exp-more{text-align:right;margin:18px 0 0;font-weight:700}
+</style><style>
+.app-bar,.exp-pitch{display:none}
+@media (max-width:820px){
+ .app-bar{display:flex;justify-content:space-between;gap:2px;position:sticky;top:var(--hh,82px);z-index:40;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 6px 14px rgba(22,62,96,.10);padding:8px 10px}
+ .app-bar a{flex:1;max-width:52px;aspect-ratio:1;display:grid;place-items:center;border-radius:12px;border:2px solid transparent}
+ .app-bar a img{width:78%;height:auto}.app-bar a.is-on{border-color:var(--p1);background:#f4f8fb}
+ .pitch-grid,.product-shell .product-nav{display:none}
+ .exp-pitch{display:block;margin:0 0 14px;text-align:center}
+ #explorer{padding-top:18px;scroll-margin-top:148px}
+ main>.page-hero{padding:22px 18px}main>.page-hero p,main>.page-hero .page-hero-cta{display:none}
+}
+</style></head><body>
 <header class="site-header">
 <div class="header-inner">
-<div class="header-spacer"><a class="header-diag" href="https://diag.kyol.nc/" rel="noopener" target="_blank" title="Téléchargements : KyolDiag, ProxiKyol et nos applications" aria-label="Téléchargements : KyolDiag, ProxiKyol et nos applications"><span aria-hidden="true" class="header-diag-icon">⬇</span><span class="header-diag-text">Téléchargements<small>Nos applications</small></span></a></div>
+<div class="header-spacer"></div>
 <a aria-label="KYÖL Informatique - Accueil" class="header-logo" href="/"><img alt="Logo KYÖL Informatique" height="201" src="images/logo-kyol.webp" width="600"/></a>
 <nav aria-label="Navigation principale" class="header-nav">
-<ul class="nav-links"><li><a href="/">Accueil</a></li><li><a href="/services">Services</a></li><li><a class="active" href="/produits">Produits</a></li><li><a href="/zones-intervention">Zones</a></li><li><a href="/contact">Contact</a></li><li><a class="nav-remote" href="https://download.anydesk.com/AnyDesk.exe" rel="noopener" target="_blank">→ Accès distant</a></li></ul>
+<ul class="nav-links"><li><a href="/">Accueil</a></li><li><a href="/services">Services</a></li><li><a class="active" href="/produits">Produits</a></li><li><a href="/telechargement">Téléchargement</a></li><li><a href="/zones-intervention">Zones</a></li><li><a href="/contact">Contact</a></li><li><a class="nav-remote" href="/assistance">→ Accès distant</a></li></ul>
 </nav>
 <button aria-expanded="false" aria-label="Ouvrir le menu" class="burger" type="button"><span></span><span></span><span></span></button>
 </div>
 </header>
 <main>
-<section class="page-hero"><h1 class="suite-hero-logo"><img src="images/produits/logo-archipel-suite.webp?v=2" alt="Suite Archipel by KYÖL, la suite logicielle pour les techniciens" width="949" height="304"/></h1><p>La Suite Archipel réunit six applications conçues pour les techniciens informatiques et de maintenance : diagnostiquer, analyser un réseau Wi-Fi, intervenir à distance, migrer un poste et installer les logiciels plus vite et plus sûrement. Kyol Tricks, appli bonus, ajoute à Windows des outils pratiques.</p><div class="page-hero-cta"><a class="btn btn-primary" href="#archipel-suite">⬇ Télécharger Archipel Suite</a><a class="btn btn-secondary" href="https://diag.kyol.nc/" rel="noopener" target="_blank">Tous les téléchargements</a><a class="btn btn-secondary" href="/test">Demander un test</a></div></section>
+<nav class="app-bar" aria-label="Choisir une application"><a href="#kyoldiag" data-app="kyoldiag" title="KyolDiag" aria-label="KyolDiag" style="--p1:#0499af;--p2:#78d65b;--pa:#0b8f9d"><img src="images/produits/icones/kyoldiag.png" alt="" width="48" height="48"/></a><a href="#proxikyol" data-app="proxikyol" title="ProxiKyol" aria-label="ProxiKyol" style="--p1:#5B6FFE;--p2:#FF66C4;--pa:#4554D6"><img src="images/produits/icones/proxikyol.png" alt="" width="48" height="48"/></a><a href="#kyolswitch" data-app="kyolswitch" title="KyolSwitch" aria-label="KyolSwitch" style="--p1:#ff6b3d;--p2:#2ccfe0;--pa:#d8421a"><img src="images/produits/icones/kyolswitch.png" alt="" width="48" height="48"/></a><a href="#kyolone" data-app="kyolone" title="Kyol One" aria-label="Kyol One" style="--p1:#ffb020;--p2:#ff7a00;--pa:#c95f00"><img src="images/produits/icones/kyolone.png" alt="" width="48" height="48"/></a><a href="#kyolaru" data-app="kyolaru" title="Kyol ’Aru" aria-label="Kyol ’Aru" style="--p1:#14CFB9;--p2:#073B5C;--pa:#0b7f76"><img src="images/produits/icones/kyolaru.png" alt="" width="48" height="48"/></a><a href="#kyoltricks" data-app="kyoltricks" title="Kyol Tricks" aria-label="Kyol Tricks" style="--p1:#d99a00;--p2:#a85f00;--pa:#8a5000"><img src="images/produits/icones/kyoltricks.png" alt="" width="48" height="48"/></a><a href="#kyolrima" data-app="kyolrima" title="Kyol Rima" aria-label="Kyol Rima" style="--p1:#8a1150;--p2:#f1557c;--pa:#a3154f"><img src="images/produits/icones/kyolrima.png" alt="" width="48" height="48"/></a></nav>
+<section class="page-hero"><h1>La Suite <span>Archipel</span></h1><p>Des applications conçues par KYÖL Informatique pour les techniciens : diagnostiquer, dépanner à distance, analyser le Wi-Fi, migrer un poste et installer les logiciels. Une seule clé de licence, un seul installeur.</p><div class="page-hero-cta"><a class="btn btn-primary" href="#archipel-suite">⬇ Télécharger Archipel Suite</a><a class="btn btn-secondary" href="/telechargement">Tous les téléchargements</a></div></section>
+<div class="pitch-grid">
+<a class="pitch" href="#kyoldiag" data-app="kyoldiag" style="--p1:#0499af;--p2:#78d65b;--pa:#0b8f9d"><img src="images/produits/logo-kyoldiag.png" alt="Logo KyolDiag" width="420" height="150"/><span>Le bilan de santé d’un ordinateur, en lecture seule.</span></a>
+<a class="pitch" href="#proxikyol" data-app="proxikyol" style="--p1:#5B6FFE;--p2:#FF66C4;--pa:#4554D6"><img src="images/produits/logo-proxikyol.png" alt="Logo ProxiKyol" width="420" height="150"/><span>La prise en main d’un PC sur le réseau local.</span></a>
+<a class="pitch" href="#kyolswitch" data-app="kyolswitch" style="--p1:#ff6b3d;--p2:#2ccfe0;--pa:#d8421a"><img src="images/produits/logo-kyolswitch.png" alt="Logo KyolSwitch" width="420" height="150"/><span>La session Windows reprise d’un ancien PC vers le nouveau.</span></a>
+<a class="pitch" href="#kyolone" data-app="kyolone" style="--p1:#ffb020;--p2:#ff7a00;--pa:#c95f00"><img src="images/produits/logo-kyolone.png" alt="Logo Kyol One" width="420" height="150"/><span>Les logiciels installés à la chaîne, en un clic.</span></a>
+<a class="pitch" href="#kyolaru" data-app="kyolaru" style="--p1:#14CFB9;--p2:#073B5C;--pa:#0b7f76"><img src="images/produits/logo-kyolaru.png?v=2" alt="Logo Kyol ’Aru" width="420" height="150"/><span>L’analyse du Wi-Fi et du réseau chez le client.</span></a>
+<a class="pitch" href="#kyoltricks" data-app="kyoltricks" style="--p1:#d99a00;--p2:#a85f00;--pa:#8a5000"><img src="images/produits/logo-kyoltricks.png" alt="Logo Kyol Tricks" width="420" height="125"/><span>Les outils pratiques qui manquent à Windows.</span></a>
+<a class="pitch" href="#kyolrima" data-app="kyolrima" style="--p1:#8a1150;--p2:#f1557c;--pa:#a3154f"><img src="images/produits/logo-kyolrima.png" alt="Logo Kyol Rima" width="420" height="122"/><span>La prise en main à distance d’un PC ou d’un Android.</span></a>
+</div>
+<section class="section product-section" id="explorer"><div class="section-inner product-shell"><nav class="product-nav" aria-label="Applications de la Suite Archipel"><a class="product-nav-suite" href="/produits"><img src="images/produits/logo-archipel-suite.webp?v=2" alt="Archipel Suite by KYÖL" width="949" height="304"/></a><ul><li><a aria-label="KyolDiag" title="KyolDiag" href="#kyoldiag" data-app="kyoldiag" style="--p1:#0499af;--pa:#0b8f9d"><img src="images/produits/logo-kyoldiag.png" alt="KyolDiag" width="420" height="150" loading="lazy"/></a></li><li><a aria-label="ProxiKyol" title="ProxiKyol" href="#proxikyol" data-app="proxikyol" style="--p1:#5B6FFE;--pa:#4554D6"><img src="images/produits/logo-proxikyol.png" alt="ProxiKyol" width="420" height="150" loading="lazy"/></a></li><li><a aria-label="KyolSwitch" title="KyolSwitch" href="#kyolswitch" data-app="kyolswitch" style="--p1:#ff6b3d;--pa:#d8421a"><img src="images/produits/logo-kyolswitch.png" alt="KyolSwitch" width="420" height="150" loading="lazy"/></a></li><li><a aria-label="Kyol One" title="Kyol One" href="#kyolone" data-app="kyolone" style="--p1:#ffb020;--pa:#c95f00"><img src="images/produits/logo-kyolone.png" alt="Kyol One" width="420" height="150" loading="lazy"/></a></li><li><a aria-label="Kyol ’Aru" title="Kyol ’Aru" href="#kyolaru" data-app="kyolaru" style="--p1:#14CFB9;--pa:#0b7f76"><img src="images/produits/logo-kyolaru.png?v=2" alt="Kyol ’Aru" width="420" height="150" loading="lazy"/></a></li><li><a aria-label="Kyol Tricks" title="Kyol Tricks" href="#kyoltricks" data-app="kyoltricks" style="--p1:#d99a00;--pa:#8a5000"><img src="images/produits/logo-kyoltricks.png" alt="Kyol Tricks" width="420" height="125" loading="lazy"/></a></li><li><a aria-label="Kyol Rima" title="Kyol Rima" href="#kyolrima" data-app="kyolrima" style="--p1:#8a1150;--pa:#a3154f"><img src="images/produits/logo-kyolrima.png" alt="Kyol Rima" width="420" height="122" loading="lazy"/></a></li></ul></nav><div class="product-main">
+<div class="exp-panel is-on" id="p-kyoldiag" data-app="kyoldiag" style="--p1:#0499af;--p2:#78d65b;--pa:#0b8f9d"><p class="exp-pitch"><strong>KyolDiag</strong> — Le bilan de santé d’un ordinateur, en lecture seule.</p><div class="product-layout">
+<div class="product-fiche"><div class="fiche-tabs" role="tablist" aria-label="Choisir la version"><button type="button" role="tab" aria-selected="true" data-fiche="pc">PC et Mac</button><button type="button" role="tab" aria-selected="false" data-fiche="android">Android</button></div>
+<figure class="fiche is-active" data-fiche="pc"><a href="images/produits/fiche-kyoldiag-pc.jpg?v=4" target="_blank" rel="noopener" title="Ouvrir la fiche en grand"><img src="images/produits/fiche-kyoldiag-pc.jpg?v=4" alt="Fiche produit KyolDiag — PC et Mac" width="1000" height="1414" loading="lazy"/></a><figcaption>Fiche produit KyolDiag — PC et Mac</figcaption></figure>
+<figure class="fiche" data-fiche="android"><a href="images/produits/fiche-kyoldiag-android.jpg?v=4" target="_blank" rel="noopener" title="Ouvrir la fiche en grand"><img src="images/produits/fiche-kyoldiag-android.jpg?v=4" alt="Fiche produit KyolDiag — Android" width="1000" height="1414" loading="lazy"/></a><figcaption>Fiche produit KyolDiag — Android</figcaption></figure></div>
+<aside class="product-side">
+<h2>L&rsquo;essentiel</h2>
+<p class="product-intro">KyolDiag analyse un ordinateur en quelques minutes, en lecture seule, et produit un rapport lisible à garder ou à transmettre à KYÖL Informatique. Une version dédiée aux techniciens ajoute l&rsquo;entretien guidé et l&rsquo;envoi automatique.</p>
+<ul class="product-points">
+<li><strong>Audit complet</strong> : système, SMART, réseau, sécurité, BitLocker/TPM et journaux d&rsquo;événements interprétés. Lecture seule.</li>
+<li><strong>Rapport exploitable</strong> : HTML filtrable, CSV, zip et captures jointes.</li>
+<li><strong>Entretien guidé</strong> : 25 opérations (SFC, DISM, CHKDSK, nettoyage, réseau, mises à jour) avec mode simulation.</li>
+<li><strong>Accès chiffrés</strong> : fiches client stockées en .kyol (AES-256 + HMAC), aucun mot de passe dans le rapport.</li>
+<li><strong>Prêt à l&rsquo;emploi</strong> : Windows 8.1 à 11 (.exe portable), macOS 12+ (script unique) et Android 8.0+, sans installation.</li>
+</ul>
+<div class="product-cta-card"><p>Windows 8.1 à 11, macOS 12+ et Android 8.0+. Aucune installation : rien n&rsquo;est modifié sur votre ordinateur. Utilisez KyolDiag lorsque KYÖL Informatique vous le demande.</p><a class="btn btn-primary" href="https://diag.kyol.nc/#kyoldiag" rel="noopener" target="_blank">⬇ Accéder aux téléchargements</a></div>
+</aside>
+</div><p class="exp-more"><a href="/produit-kyoldiag">Voir la fiche détaillée de KyolDiag →</a></p></div>
+<div class="exp-panel" id="p-proxikyol" data-app="proxikyol" style="--p1:#5B6FFE;--p2:#FF66C4;--pa:#4554D6"><p class="exp-pitch"><strong>ProxiKyol</strong> — La prise en main d’un PC sur le réseau local.</p><div class="product-layout">
+<div class="product-fiche"><div class="fiche-tabs" role="tablist" aria-label="Choisir la version"><button type="button" role="tab" aria-selected="true" data-fiche="pc">PC Windows</button><button type="button" role="tab" aria-selected="false" data-fiche="android">Android</button></div>
+<figure class="fiche is-active" data-fiche="pc"><a href="images/produits/fiche-proxikyol-pc.jpg?v=4" target="_blank" rel="noopener" title="Ouvrir la fiche en grand"><img src="images/produits/fiche-proxikyol-pc.jpg?v=4" alt="Fiche produit ProxiKyol — PC Windows" width="1000" height="1414" loading="lazy"/></a><figcaption>Fiche produit ProxiKyol — PC Windows</figcaption></figure>
+<figure class="fiche" data-fiche="android"><a href="images/produits/fiche-proxikyol-android.jpg?v=4" target="_blank" rel="noopener" title="Ouvrir la fiche en grand"><img src="images/produits/fiche-proxikyol-android.jpg?v=4" alt="Fiche produit ProxiKyol — Android" width="1000" height="1414" loading="lazy"/></a><figcaption>Fiche produit ProxiKyol — Android</figcaption></figure></div>
+<aside class="product-side">
+<h2>L&rsquo;essentiel</h2>
+<p class="product-intro">ProxiKyol prépare un PC client, ouvre une console PowerShell connectée (WinRM) depuis le poste du technicien et partage une souris et un clavier entre deux machines du même réseau local, puis remet tout comme avant. Il scanne aussi le réseau pour retrouver les appareils connectés.</p>
+<ul class="product-points">
+<li><strong>Préparer le PC client</strong> : point de restauration, WinRM, pare-feu et compte technicien en un clic, avec simulation.</li>
+<li><strong>PowerShell sur le LAN</strong> : fenêtre connectée au client entre PC Windows du même réseau, hors domaine.</li>
+<li><strong>Souris partagée</strong> : une souris et un clavier pour deux PC, le pointeur change d&rsquo;écran et le texte copié suit.</li>
+<li><strong>Scanner le réseau</strong> : nom, MAC, fabricant et type de chaque appareil, en lecture seule. Sous Windows, accès à son interface et export CSV.</li>
+<li><strong>Nettoyage complet</strong> : compte, UAC, WinRM et réseau remis comme avant ; seules les modifications de ProxiKyol sont défaites.</li>
+<li><strong>Réseau local uniquement, jamais via Internet</strong> : code à 6 chiffres à usage unique et filtrage par IP. Version Android : console WinRM et pilotage croisé tablette ↔ PC.</li>
+</ul>
+<div class="product-cta-card"><p>Outil réservé aux techniciens : une clé d&rsquo;accès KYÖL est demandée à l&rsquo;ouverture. Windows (administrateur requis) et Android 8.0+.</p><a class="btn btn-primary" href="https://diag.kyol.nc/#proxikyol" rel="noopener" target="_blank">⬇ Accéder aux téléchargements</a></div>
+</aside>
+</div><p class="exp-more"><a href="/produit-proxikyol">Voir la fiche détaillée de ProxiKyol →</a></p></div>
+<div class="exp-panel" id="p-kyolswitch" data-app="kyolswitch" style="--p1:#ff6b3d;--p2:#2ccfe0;--pa:#d8421a"><p class="exp-pitch"><strong>KyolSwitch</strong> — La session Windows reprise d’un ancien PC vers le nouveau.</p><div class="product-layout">
+<div class="product-fiche">
+<figure class="fiche is-active" data-fiche="pc"><a href="images/produits/fiche-kyolswitch.jpg?v=4" target="_blank" rel="noopener" title="Ouvrir la fiche en grand"><img src="images/produits/fiche-kyolswitch.jpg?v=4" alt="Fiche produit KyolSwitch — PC Windows" width="1000" height="1414" loading="lazy"/></a><figcaption>Fiche produit KyolSwitch — PC Windows</figcaption></figure></div>
+<aside class="product-side">
+<h2>L&rsquo;essentiel</h2>
+<p class="product-intro">KyolSwitch reprend l&rsquo;essentiel d&rsquo;une session Windows d&rsquo;un ancien PC vers un nouveau : documents, navigateurs, messagerie, réglages. La capture est chiffrée et un rapport détaillé liste ce qui a été repris.</p>
+<ul class="product-points">
+<li><strong>Analyse automatique</strong> : comptes et éléments détectés sur l&rsquo;ancien PC, tout coché par défaut, mode simulation inclus.</li>
+<li><strong>14 modules repris</strong> : documents, navigateurs, messagerie, barre des tâches, fond d&rsquo;écran, réseau, applications par défaut…</li>
+<li><strong>Capture chiffrée</strong> : copie vers clé USB, disque ou NAS, avec mot de passe pour les éléments sensibles (AES-256).</li>
+<li><strong>Restauration guidée</strong> : sauvegarde détectée, choix des éléments, point de restauration proposé.</li>
+<li><strong>Rapport HTML détaillé</strong> : éléments repris, déjà synchronisés (et par quel compte), reste à faire à la main.</li>
+</ul>
+<div class="product-cta-card"><p>Outil pour techniciens, mis à disposition sur demande. Windows.</p><a class="btn btn-primary" href="/test?app=kyolswitch">Demander KyolSwitch</a></div>
+</aside>
+</div><p class="exp-more"><a href="/produit-kyolswitch">Voir la fiche détaillée de KyolSwitch →</a></p></div>
+<div class="exp-panel" id="p-kyolone" data-app="kyolone" style="--p1:#ffb020;--p2:#ff7a00;--pa:#c95f00"><p class="exp-pitch"><strong>Kyol One</strong> — Les logiciels installés à la chaîne, en un clic.</p><div class="product-layout">
+<div class="product-fiche">
+<figure class="fiche is-active" data-fiche="pc"><a href="images/produits/fiche-kyolone.jpg?v=4" target="_blank" rel="noopener" title="Ouvrir la fiche en grand"><img src="images/produits/fiche-kyolone.jpg?v=4" alt="Fiche produit Kyol One — PC Windows" width="1000" height="1414" loading="lazy"/></a><figcaption>Fiche produit Kyol One — PC Windows</figcaption></figure></div>
+<aside class="product-side">
+<h2>L&rsquo;essentiel</h2>
+<p class="product-intro">Kyol One réunit tous vos installeurs dans un seul exécutable : on coche les logiciels, on lance, et l&rsquo;installation se déroule un par un, avec un résultat et un journal pour chacun.</p>
+<ul class="product-points">
+<li><strong>Bibliothèque modulable</strong> : un seul .exe avec tous les installeurs ; ajout et suppression, copie sur clé USB, NAS ou PC.</li>
+<li><strong>Installation à la chaîne</strong> : cocher, lancer, installation un par un sans intervention, avec résultat par logiciel.</li>
+<li><strong>Détection du poste</strong> : logiciels déjà présents repérés et non réinstallés ; point de restauration préalable.</li>
+<li><strong>Simulation et journaux</strong> : commandes prévues affichées sans rien installer ; un journal par lancement.</li>
+<li><strong>Réglages Windows</strong> : paramètres du poste et mise à jour des installeurs par lien ou winget.</li>
+</ul>
+<div class="product-cta-card"><p>Outil pour techniciens, mis à disposition sur demande. Windows.</p><a class="btn btn-primary" href="/test?app=kyolone">Demander Kyol One</a></div>
+</aside>
+</div><p class="exp-more"><a href="/produit-kyolone">Voir la fiche détaillée de Kyol One →</a></p></div>
+<div class="exp-panel" id="p-kyolaru" data-app="kyolaru" style="--p1:#14CFB9;--p2:#073B5C;--pa:#0b7f76"><p class="exp-pitch"><strong>Kyol ’Aru</strong> — L’analyse du Wi-Fi et du réseau chez le client.</p><div class="product-layout">
+<div class="product-fiche">
+<figure class="fiche is-active" data-fiche="pc"><a href="images/produits/fiche-kyolaru.jpg?v=4" target="_blank" rel="noopener" title="Ouvrir la fiche en grand"><img src="images/produits/fiche-kyolaru.jpg?v=4" alt="Fiche produit Kyol ’Aru — PC Windows et Android" width="1000" height="1414" loading="lazy"/></a><figcaption>Fiche produit Kyol ’Aru — PC Windows et Android</figcaption></figure></div>
+<aside class="product-side">
+<h2>L&rsquo;essentiel</h2>
+<p class="product-intro">Kyol &rsquo;Aru (&laquo;&nbsp;&rsquo;aru&nbsp;&raquo;, en tahitien) est l&rsquo;analyseur Wi-Fi et réseau du technicien : il mesure le signal, repère les canaux encombrés, identifie le routeur et produit un rapport client présentable. Tout se fait en lecture seule, sur site chez le client.</p>
+<ul class="product-points">
+<li><strong>Scanner Wi-Fi</strong> : réseaux voisins, bandes 2,4 / 5 / 6 GHz, canaux, largeur, standard, sécurité et force du signal.</li>
+<li><strong>Spectre en direct</strong> : occupation des canaux, cascade et historique du signal. Le spectre est estimé à partir des balises Wi-Fi reçues.</li>
+<li><strong>Canaux conseillés</strong> : occupation et interférences par canal, avec recommandation des canaux les moins encombrés.</li>
+<li><strong>Réseau et routeur</strong> : IP, passerelle, DNS, DHCP, identification du routeur et lien vers son interface d&rsquo;administration. Aucun mot de passe n&rsquo;est essayé.</li>
+<li><strong>Outils de diagnostic</strong> : ping, traceroute, DNS, ports courants, réseau local et parcours dans les locaux avec repères.</li>
+<li><strong>Rapport client</strong> : rapport HTML à imprimer, partager ou envoyer à KYÖL avec accord explicite, et mise à jour intégrée.</li>
+</ul>
+<div class="product-cta-card"><p>Outil pour techniciens, mis à disposition sur demande. Windows 10/11 et Android 8.0+.</p><a class="btn btn-primary" href="/test?app=kyolaru">Demander Kyol &rsquo;Aru</a></div>
+</aside>
+</div><p class="exp-more"><a href="/produit-kyolaru">Voir la fiche détaillée de Kyol ’Aru →</a></p></div>
+<div class="exp-panel" id="p-kyoltricks" data-app="kyoltricks" style="--p1:#d99a00;--p2:#a85f00;--pa:#8a5000"><p class="exp-pitch"><strong>Kyol Tricks</strong> — Les outils pratiques qui manquent à Windows.</p><div class="product-layout">
+<div class="product-fiche">
+<figure class="fiche is-active"><a href="images/produits/fiche-kyoltricks.jpg?v=4" target="_blank" rel="noopener" title="Ouvrir la fiche en grand"><img src="images/produits/fiche-kyoltricks.jpg?v=4" alt="Fiche produit Kyol Tricks — PC Windows" width="1000" height="1414" loading="lazy"/></a><figcaption>Fiche produit Kyol Tricks — PC Windows</figcaption></figure></div>
+<aside class="product-side">
+<h2>L&rsquo;essentiel</h2>
+<p class="product-intro">Kyol Tricks regroupe dans une seule application discrète, près de l&rsquo;horloge, des outils pratiques qui manquent à Windows. Il fonctionne sous Windows 10 et 11, sans droits administrateur.</p>
+<ul class="product-points">
+<li><strong>Capture et annotation</strong> : rectangle, fenêtre, plein écran ou forme libre, vidéo et copie du texte affiché (OCR). Flèches, texte, surlignage, floutage et rognage, export PNG, JPEG ou PDF. Touche Impr. écran.</li>
+<li><strong>Widgets de la barre des tâches</strong> : processeur, mémoire, disque, réseau, températures, batterie et ping.</li>
+<li><strong>Copie de fichiers</strong> : copie et déplacement avec progression, vérification, reprise après un arrêt et historique.</li>
+<li><strong>Luminosité, éclairage nocturne et thème</strong> : écran par écran ou tous ensemble, teinte nocturne à heures choisies, bascule clair / sombre pour Windows et les applications.</li>
+<li><strong>Fonds d&rsquo;écran</strong> : un par écran ou étendu, image Bing du jour, images Windows ou dossier, avec changement quotidien.</li>
+<li><strong>Aperçu rapide</strong> : voir un fichier avec la barre d&rsquo;espace, sans l&rsquo;ouvrir, y compris depuis OneDrive.</li>
+<li><strong>Extraction et recherche</strong> : décompression automatique des archives ZIP, TAR et GZ ; barre de recherche de fichiers au raccourci clavier, avec filtres, tri, astuces web et calculs.</li>
+<li><strong>Scanner et PDF</strong> : numérisation multipage recto verso ; lecteur et outils PDF (formulaires, signatures, OCR, fusion, découpe, compression, mot de passe).</li>
+</ul>
+<div class="product-cta-card"><p>Appli bonus incluse avec une souscription Archipel ou d&rsquo;une application de la suite. Elle s&rsquo;installe depuis Archipel Suite, avec une clé de licence KYÖL.</p><a class="btn btn-primary" href="https://diag.kyol.nc/archipel/ArchipelSuite.exe" rel="noopener">⬇ Télécharger Archipel Suite</a><p class="product-cta-sub"><a href="/test?app=kyoltricks">Demander un test de Kyol Tricks</a></p></div>
+</aside>
+</div><p class="exp-more"><a href="/produit-kyoltricks">Voir la fiche détaillée de Kyol Tricks →</a></p></div>
+<div class="exp-panel" id="p-kyolrima" data-app="kyolrima" style="--p1:#8a1150;--p2:#f1557c;--pa:#a3154f"><p class="exp-pitch"><strong>Kyol Rima</strong> — La prise en main à distance d’un PC ou d’un Android.</p><div class="product-layout">
+<div class="product-fiche">
+<figure class="fiche is-active" data-fiche="pc"><a href="images/produits/fiche-kyolrima.jpg" target="_blank" rel="noopener" title="Ouvrir la fiche en grand"><img src="images/produits/fiche-kyolrima.jpg" alt="Fiche produit Kyol Rima — PC Windows et Android" width="1000" height="1414" loading="lazy"/></a><figcaption>Fiche produit Kyol Rima — PC Windows et Android</figcaption></figure></div>
+<aside class="product-side">
+<h2>L&rsquo;essentiel</h2>
+<p class="product-intro">Kyol Rima prend la main à distance sur un PC Windows ou un appareil Android pour dépanner, transférer des fichiers et intervenir comme sur place.</p>
+<ul class="product-points">
+<li><strong>PC et Android</strong> : voir et piloter un PC ou un appareil Android, depuis Windows comme depuis Android.</li>
+<li><strong>Fenêtres administrateur</strong> : sur un PC Windows, les demandes « Oui / Non » (UAC) restent visibles et cliquables à distance.</li>
+<li><strong>Fichiers et partage direct</strong> : transfert dans les deux sens avec reprise, partage par code sans compte ni stockage en ligne.</li>
+<li><strong>Connexion protégée</strong> : code à usage unique, demande à accepter sur le poste, chiffrement AES-256 de bout en bout.</li>
+<li><strong>Simple côté utilisateur</strong> : une fenêtre avec deux numéros à communiquer, sans compte ni clé à saisir.</li>
+</ul>
+<div class="product-cta-card"><p>Outil pour techniciens, mis à disposition sur demande. Windows et Android.</p><a class="btn btn-primary" href="/test?app=kyolrima">Demander Kyol Rima</a></div>
+</aside>
+</div><p class="exp-more"><a href="/produit-kyolrima">Voir la fiche détaillée de Kyol Rima →</a></p></div>
+</div></div></section>
 <section class="section archipel-dl-section" id="archipel-suite"><div class="section-inner"><div class="archipel-dl">
 <div class="archipel-dl-logo"><img src="images/produits/logo-archipel-suite.webp?v=2" alt="Archipel Suite by KYÖL" width="949" height="304" loading="lazy"/></div>
 <div class="archipel-dl-body"><h2>Télécharger <span>Archipel Suite</span></h2>
@@ -30,20 +180,19 @@
 <div class="archipel-dl-actions"><a class="btn btn-primary" href="https://diag.kyol.nc/archipel/ArchipelSuite.exe" rel="noopener">⬇ Télécharger Archipel Suite</a><a class="btn btn-secondary" href="/test">Obtenir une clé de test</a></div>
 <p class="archipel-dl-note">Windows ou votre navigateur peut afficher un avertissement sur un éditeur peu connu : l&rsquo;application est publiée directement par KYÖL Informatique. Sans clé de licence, les applications ne s&rsquo;ouvrent pas.</p></div>
 </div></div></section>
-<section class="section"><div class="section-inner"><h2 class="section-title">Les applications de la <span>Suite Archipel</span></h2><p class="section-subtitle">Destinées aux techniciens informatiques et aux équipes de maintenance, les outils de la suite se complètent : ouvrez une fiche pour voir le détail de chacune.</p>
-<div class="suite-grid">
-<article class="suite-card reveal" style="--p1:#0499af;--p2:#78d65b;--pa:#0b8f9d"><div class="suite-top"><span class="suite-badge is-dl">⬇ Téléchargeable</span></div><div class="suite-logo"><img src="images/produits/logo-kyoldiag.png" alt="Logo KyolDiag" width="420" height="150" loading="lazy"/></div><a class="suite-fiche" href="/produit-kyoldiag" aria-label="Voir la fiche produit KyolDiag"><img src="images/produits/fiche-kyoldiag-pc.jpg?v=4" alt="Fiche produit KyolDiag" width="1000" height="1414" loading="lazy"/></a><h3 class="suite-tagline">Le bilan de santé de votre ordinateur</h3><ul class="product-chips product-chips-sm"><li>Windows</li><li>macOS</li><li>Android</li></ul><div class="suite-actions"><a class="btn btn-primary" href="https://diag.kyol.nc/#kyoldiag" rel="noopener" target="_blank">⬇ Télécharger</a><a class="btn btn-secondary" href="/produit-kyoldiag">Voir la fiche produit</a></div></article>
-<article class="suite-card reveal" style="--p1:#5B6FFE;--p2:#FF66C4;--pa:#4554D6"><div class="suite-top"><span class="suite-badge is-dl">⬇ Téléchargeable</span></div><div class="suite-logo"><img src="images/produits/logo-proxikyol.png" alt="Logo ProxiKyol" width="420" height="150" loading="lazy"/></div><a class="suite-fiche" href="/produit-proxikyol" aria-label="Voir la fiche produit ProxiKyol"><img src="images/produits/fiche-proxikyol-pc.jpg?v=4" alt="Fiche produit ProxiKyol" width="1000" height="1414" loading="lazy"/></a><h3 class="suite-tagline">Prise en main en réseau local pour techniciens</h3><ul class="product-chips product-chips-sm"><li>Windows</li><li>Android</li></ul><div class="suite-actions"><a class="btn btn-primary" href="https://diag.kyol.nc/#proxikyol" rel="noopener" target="_blank">⬇ Télécharger</a><a class="btn btn-secondary" href="/produit-proxikyol">Voir la fiche produit</a></div></article>
-<article class="suite-card reveal" style="--p1:#ff6b3d;--p2:#2ccfe0;--pa:#d8421a"><div class="suite-top"><span class="suite-badge is-req">Sur demande</span></div><div class="suite-logo"><img src="images/produits/logo-kyolswitch.png" alt="Logo KyolSwitch" width="420" height="150" loading="lazy"/></div><a class="suite-fiche" href="/produit-kyolswitch" aria-label="Voir la fiche produit KyolSwitch"><img src="images/produits/fiche-kyolswitch.jpg?v=4" alt="Fiche produit KyolSwitch" width="1000" height="1414" loading="lazy"/></a><h3 class="suite-tagline">Migration de session pour techniciens</h3><ul class="product-chips product-chips-sm"><li>Windows</li></ul><div class="suite-actions"><a class="btn btn-primary" href="/test?app=kyolswitch">Demander KyolSwitch</a><a class="btn btn-secondary" href="/produit-kyolswitch">Voir la fiche produit</a></div></article>
-<article class="suite-card reveal" style="--p1:#ffb020;--p2:#ff7a00;--pa:#c95f00"><div class="suite-top"><span class="suite-badge is-req">Sur demande</span></div><div class="suite-logo"><img src="images/produits/logo-kyolone.png" alt="Logo Kyol One" width="420" height="150" loading="lazy"/></div><a class="suite-fiche" href="/produit-kyolone" aria-label="Voir la fiche produit Kyol One"><img src="images/produits/fiche-kyolone.jpg?v=4" alt="Fiche produit Kyol One" width="1000" height="1414" loading="lazy"/></a><h3 class="suite-tagline">Installation à la chaîne pour techniciens</h3><ul class="product-chips product-chips-sm"><li>Windows</li></ul><div class="suite-actions"><a class="btn btn-primary" href="/test?app=kyolone">Demander Kyol One</a><a class="btn btn-secondary" href="/produit-kyolone">Voir la fiche produit</a></div></article>
-<article class="suite-card reveal" style="--p1:#14CFB9;--p2:#073B5C;--pa:#0b7f76"><div class="suite-top"><span class="suite-badge is-req">Sur demande</span></div><div class="suite-logo"><img src="images/produits/logo-kyolaru.png?v=2" alt="Logo Kyol ’Aru" width="420" height="150" loading="lazy"/></div><a class="suite-fiche" href="/produit-kyolaru" aria-label="Voir la fiche produit Kyol ’Aru"><img src="images/produits/fiche-kyolaru.jpg?v=4" alt="Fiche produit Kyol ’Aru" width="1000" height="1414" loading="lazy"/></a><h3 class="suite-tagline">Analyse Wi-Fi et réseau pour techniciens</h3><ul class="product-chips product-chips-sm"><li>Windows</li><li>Android</li></ul><div class="suite-actions"><a class="btn btn-primary" href="/test?app=kyolaru">Demander Kyol ’Aru</a><a class="btn btn-secondary" href="/produit-kyolaru">Voir la fiche produit</a></div></article>
-<article class="suite-card reveal" style="--p1:#d99a00;--p2:#a85f00;--pa:#8a5000"><div class="suite-top"><span class="suite-badge is-inc">Inclus avec Archipel</span></div><div class="suite-logo"><img src="images/produits/logo-kyoltricks.png" alt="Logo Kyol Tricks" width="420" height="125" loading="lazy"/></div><a class="suite-fiche" href="/produit-kyoltricks" aria-label="Voir la fiche produit Kyol Tricks"><img src="images/produits/fiche-kyoltricks.jpg?v=4" alt="Fiche produit Kyol Tricks" width="1000" height="1414" loading="lazy"/></a><h3 class="suite-tagline">Outils pratiques Windows pour techniciens</h3><ul class="product-chips product-chips-sm"><li>Windows</li></ul><div class="suite-actions"><a class="btn btn-primary" href="https://diag.kyol.nc/archipel/ArchipelSuite.exe" rel="noopener">⬇ Via Archipel Suite</a><a class="btn btn-secondary" href="/produit-kyoltricks">Voir la fiche produit</a></div></article>
-<article class="suite-card reveal" style="--p1:#8a1150;--p2:#f1557c;--pa:#a3154f"><div class="suite-top"><span class="suite-badge is-req">Sur demande</span></div><div class="suite-logo"><img src="images/produits/logo-kyolrima.png" alt="Logo Kyol Rima" width="420" height="122" loading="lazy"/></div><a class="suite-fiche" href="/produit-kyolrima" aria-label="Voir la fiche produit Kyol Rima"><img src="images/produits/fiche-kyolrima.jpg" alt="Fiche produit Kyol Rima" width="1000" height="1414" loading="lazy"/></a><h3 class="suite-tagline">Prise en main à distance pour techniciens</h3><ul class="product-chips product-chips-sm"><li>Windows</li><li>Android</li></ul><div class="suite-actions"><a class="btn btn-primary" href="/test?app=kyolrima">Demander Kyol Rima</a><a class="btn btn-secondary" href="/produit-kyolrima">Voir la fiche produit</a></div></article>
-</div>
-<p class="suite-note">KyolDiag et ProxiKyol se téléchargent directement. Archipel Suite installe les applications comprises dans votre clé de licence, dont Kyol Tricks (appli bonus). KyolSwitch, Kyol One, Kyol ’Aru et Kyol Rima sont mis à disposition sur demande.</p>
-</div></section>
 <section class="section final-cta-section"><div class="cta-banner"><div class="cta-copy"><h2>Un besoin particulier ?</h2><p>Une application sur mesure, une démonstration ou une question : parlons-en directement.</p></div><a class="btn btn-light" href="/contact">Contactez KYÖL</a></div></section>
 </main>
 <footer class="site-footer"><p>© 2026 KYÖL Informatique — Nouvelle-Calédonie | <a href="/zones-intervention">Zones</a> | <a href="/contact">Contact</a> | <a href="/mentions-legales">Mentions légales</a> | <a href="/politique-confidentialite">Confidentialité</a></p></footer>
 <div aria-label="Retour en haut" class="back-to-top">↑</div><script src="js/main.js"></script>
-</body></html>
+<script>
+(function(){
+ const h=document.querySelector('.site-header'),hh=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');hh();addEventListener('resize',hh);
+ const panels=[...document.querySelectorAll('.exp-panel')],links=[...document.querySelectorAll('.product-nav a[data-app],.app-bar a')];
+ function show(k){ if(!panels.some(p=>p.dataset.app===k)) return false;
+  panels.forEach(p=>p.classList.toggle('is-on',p.dataset.app===k));links.forEach(l=>l.classList.toggle('is-on',l.dataset.app===k));return true;}
+ document.querySelectorAll('a[data-app]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.app);history.replaceState(null,'','#'+a.dataset.app);document.getElementById('explorer').scrollIntoView({behavior:'smooth'});}));
+ show(location.hash.slice(1))||show('kyoldiag');
+ panels.forEach(p=>{const z=p.querySelector('.product-fiche'),t=[...z.querySelectorAll('.fiche-tabs button')];if(!t.length)return;z.classList.add('js-tabs');
+  t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.setAttribute('aria-selected',String(x===b)));z.querySelectorAll('.fiche').forEach(f=>f.classList.toggle('is-active',f.dataset.fiche===b.dataset.fiche));}));});
+})();
+</script></body></html>
