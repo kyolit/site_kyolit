@@ -1364,3 +1364,13 @@ button,input,select,textarea{font-family:inherit}
 .archipel-dl-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
 .archipel-dl-note{font-size:.85rem;color:#5d6b83}
 @media (max-width:760px){.archipel-dl{grid-template-columns:1fr;padding:22px;gap:18px}.archipel-dl-logo{max-width:320px;margin:auto}}
+
+/* Menu à 7 entrées : sur écran moyen, logo à gauche et menu resserré */
+@media (min-width:821px) and (max-width:1300px){
+  .site-header .header-inner{grid-template-columns:auto 1fr;gap:18px;padding:0 18px}
+  .site-header .header-spacer{display:none}
+  .site-header .header-logo{grid-column:1;width:170px}
+  .site-header .header-nav{grid-column:2;justify-self:end}
+  .site-header .nav-links{gap:18px}
+  .site-header .nav-links a{font-size:15px;white-space:nowrap}
+}
