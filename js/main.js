@@ -107,3 +107,59 @@ if (revealBlocks.length && 'IntersectionObserver' in window) {
   }, { threshold: 0.12 });
   revealBlocks.forEach((block) => revealObserver.observe(block));
 }
+
+
+// Téléchargements KyolApps / Archipel : fenêtre d'avertissements et d'indications avant tout fichier .exe, .apk ou .zip de diag.kyol.nc
+(function () {
+  if (typeof HTMLDialogElement !== 'function') return; // sans <dialog> : téléchargement direct
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const GUIDES = {
+    exe: { os: 'Windows ou Chrome peuvent', steps: [
+      ['Téléchargement dans Chrome', 'Si Chrome indique que le fichier « n’est pas couramment téléchargé » ou « peut être dangereux », cliquez sur <em>Conserver</em> (ou sur les trois points ⋮ puis <em>Conserver</em>).'],
+      ['Ouverture sous Windows', 'Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur <em>Informations complémentaires</em>, puis sur <em>Exécuter quand même</em>.'],
+      ['Ouverture', 'Faites un clic droit sur le fichier puis <em>Exécuter en tant qu’administrateur</em>, et saisissez la clé KYÖL qui vous a été remise.']] },
+    apk: { os: 'Android peut', steps: [
+      ['Téléchargement', 'Ouvrez le fichier une fois téléchargé. Si le navigateur indique que ce type de fichier peut être dangereux, choisissez <em>Télécharger quand même</em> ou <em>Conserver</em>.'],
+      ['Autorisation d’installation', 'Si Android bloque l’installation, touchez <em>Paramètres</em>, activez <em>Autoriser cette source</em>, puis revenez en arrière et touchez <em>Installer</em>.'],
+      ['Play Protect', 'Si un avertissement s’affiche : <em>Plus de détails</em>, puis <em>Installer quand même</em>.']] },
+    zip: { os: 'macOS peut', steps: [
+      ['Téléchargement', 'Double-cliquez sur le fichier .zip dans le dossier Téléchargements pour l’extraire.'],
+      ['Première ouverture', 'Si macOS refuse d’ouvrir le fichier : <em>Réglages Système</em> → <em>Confidentialité et sécurité</em> → <em>Ouvrir quand même</em>.'],
+      ['Lancement', 'Suivez les indications à l’écran.']] }
+  };
+  let dialog;
+  function build() {
+    dialog = document.createElement('dialog');
+    dialog.className = 'dl-modal';
+    dialog.setAttribute('aria-labelledby', 'dlTitle');
+    document.body.appendChild(dialog);
+    dialog.addEventListener('click', (e) => { if (e.target === dialog || e.target.closest('[data-close]')) dialog.close(); });
+    dialog.addEventListener('close', () => document.body.classList.remove('dl-modal-open'));
+  }
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link || link.closest('.dl-modal')) return;
+    const url = new URL(link.href, location.href);
+    const type = url.hostname === 'diag.kyol.nc' && (url.pathname.match(/\.(exe|apk|zip)$/i) || [])[1];
+    if (!type) return;
+    e.preventDefault();
+    if (!dialog) build();
+    const name = decodeURIComponent(url.pathname.split('/').pop()).replace(/\.\w+$/, '').replace('ArchipelSuite', 'Archipel Suite');
+    const guide = GUIDES[type.toLowerCase()];
+    const blocked = mobile && type.toLowerCase() !== 'apk';
+    dialog.innerHTML = '<div class="dl-card"><button type="button" class="dl-close" aria-label="Fermer la fenêtre" data-close>×</button>' +
+      '<span class="dl-badge" aria-hidden="true">' + (blocked ? '💻' : '🛡️') + '</span>' +
+      (blocked
+        ? '<h2 id="dlTitle">Application réservée à l’ordinateur</h2><p class="dl-intro">' + name + ' se télécharge depuis un ordinateur, pas depuis un téléphone ou une tablette.</p>' +
+          '<div class="dl-actions"><button type="button" class="dl-go" data-close>J’ai compris</button></div>'
+        : '<h2 id="dlTitle">Avant de télécharger ' + name + '</h2><p class="dl-intro">Rien d’inquiétant : voici les messages que ' + guide.os + ' afficher, et comment y répondre en toute sérénité.</p>' +
+          '<ol class="dl-steps">' + guide.steps.map((s, i) => '<li><span class="dl-num" aria-hidden="true">' + (i + 1) + '</span><div><strong>' + s[0] + '</strong><p>' + s[1] + '</p></div></li>').join('') + '</ol>' +
+          '<p class="dl-note">Ces avertissements sont habituels pour un petit outil professionnel peu téléchargé. Un doute ? Appelez le <a href="tel:+687853408">85.34.08</a>, vous serez guidé pas à pas.</p>' +
+          '<div class="dl-actions"><a class="dl-go" href="' + url.href + '" rel="noopener">J’ai compris, télécharger</a><button type="button" class="dl-cancel" data-close>Pas maintenant</button></div>') +
+      '</div>';
+    dialog.querySelector('a.dl-go')?.addEventListener('click', () => setTimeout(() => dialog.close(), 150));
+    document.body.classList.add('dl-modal-open');
+    dialog.showModal();
+    dialog.querySelector('.dl-card').scrollTop = 0;
+  });
+})();
